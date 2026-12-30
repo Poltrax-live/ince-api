@@ -2,7 +2,7 @@
 
 Gem::Specification.new do |s|
   s.name        = 'ince-api'
-  s.version     = '0.3.1'
+  s.version     = '0.3.2'
   s.summary     = '1nce API wrapper'
   s.description = 'A simple wrapper for 1nce API'
   s.authors     = ['Stanislaw Zawadzki']
@@ -10,8 +10,7 @@ Gem::Specification.new do |s|
   s.homepage    = 'https://rubygems.org/gems/ince-api'
   s.license = 'MIT'
 
-  s.files = `git ls-files`.split($INPUT_RECORD_SEPARATOR)
-  s.test_files    = s.files.grep(%r{^(test|spec|features)/})
+  s.files = Dir['lib/**/*.rb'] + ['README.md']
   s.require_paths = ['lib']
   s.license       = 'MIT'
   s.add_dependency 'base64', '~> 0.1'

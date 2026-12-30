@@ -66,32 +66,35 @@ InceApi::SingleSimConfiguration.new(iccid: iccid, access_token: token, params: {
 ## Multiple SIM configuration
 
 ```ruby
-      params = [{iccid: '8988228066602306711', label: 'Test Label 1'}, {iccid: '8988228066602307111', label: 'Test Label 2'}]
+      params = [{iccid: '8988000000000000002', label: 'Test Label 1'}, {iccid: '8988000000000000012', label: 'Test Label 2'}]
       response = InceApi::MultipleSimsConfiguration.new(access_token: 'VALID TOKEN', changes_array: params).update_many
 
 ```
 
 ## Get SIM data quota
 ```ruby
-InceApi::GetSimDataQuota..new(access_token: 'VALID TOKEN', iccid: '8988228066602306770').sim_status
+InceApi::GetSimDataQuota..new(access_token: 'VALID TOKEN', iccid: '8988000000000000001').sim_status
 ```
 
 ## Get SIM SMS quota
 ```ruby
-InceApi::GetSimSMSQuota..new(access_token: 'VALID TOKEN', iccid: '8988228066602306770').sim_status
+InceApi::GetSimSMSQuota..new(access_token: 'VALID TOKEN', iccid: '8988000000000000001').sim_status
 ```
 
 ## Get SIM usage
 ```ruby
-InceApi::GetSimSMSUsage.new(access_token: 'VALID TOKEN', iccid: '8988228066602306770').sim_usage
+InceApi::GetSimSMSUsage.new(access_token: 'VALID TOKEN', iccid: '8988000000000000001').sim_usage
 ```
 
 ## Get SIM status
 ```ruby
-InceApi::GetSimStatus.new(access_token: 'VALID TOKEN', iccid: '8988228066602306770').sim_status
+InceApi::GetSimStatus.new(access_token: 'VALID TOKEN', iccid: '8988000000000000001').sim_status
 ```
 
 ## Create and send SMS to device
 ```ruby
-InceApi::CreateSms.new(access_token: 'VALID TOKEN', iccid: '8988228066602306770', params: {payload: 'TEST'}).send
+InceApi::CreateSms.new(access_token: 'VALID TOKEN', iccid: '8988000000000000001', params: {payload: 'TEST'}).send
 ```
+
+## Recording cassettes
+This repository is public. `CassetteSanitizer` removes credentials, tokens and SIM identifiers from new VCR cassettes, and `spec/cassettes_spec.rb` fails if any are left. The sanitizer also replaces ICCIDs in URLs, so after recording use the replaced ICCID in the spec.
