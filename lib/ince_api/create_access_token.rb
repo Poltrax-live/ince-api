@@ -34,7 +34,7 @@ module InceApi
     end
 
     def encoded_credentials
-      Base64.encode64("#{@username}:#{@password}").strip
+      Base64.strict_encode64("#{@username}:#{@password}")
     end
   end
 end

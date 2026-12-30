@@ -16,7 +16,7 @@ http_interactions:
       Host:
       - api.1nce.com
       Authorization:
-      - Bearer INVALID TOKEN
+      - "<AUTHORIZATION>"
   response:
     status:
       code: 401
@@ -42,8 +42,6 @@ http_interactions:
       - '180'
       X-Amzn-Remapped-Connection:
       - close
-      Set-Cookie:
-      - SERVERID=csc1; path=/; Secure
       X-Amz-Apigw-Id:
       - Iz-C7GMrFiAFbnQ=
       Cache-Control:

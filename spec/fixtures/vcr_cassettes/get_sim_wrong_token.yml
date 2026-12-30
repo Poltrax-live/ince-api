@@ -2,7 +2,7 @@
 http_interactions:
 - request:
     method: get
-    uri: https://api.1nce.com/management-api/v1/sims/8988228066602306711
+    uri: https://api.1nce.com/management-api/v1/sims/8988000000000000002
     body:
       encoding: US-ASCII
       string: ''
@@ -16,7 +16,7 @@ http_interactions:
       Host:
       - api.1nce.com
       Authorization:
-      - Bearer INVALID TOKEN
+      - "<AUTHORIZATION>"
   response:
     status:
       code: 401
@@ -42,8 +42,6 @@ http_interactions:
       - '200'
       X-Amzn-Remapped-Connection:
       - close
-      Set-Cookie:
-      - SERVERID=csc1; path=/; Secure
       X-Amz-Apigw-Id:
       - IzviyFYgFiAFScQ=
       Cache-Control:
@@ -69,6 +67,6 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: '{"timestamp":"2021-11-14T19:12:43.315+0000","status":401,"error":"Unauthorized","message":"The
-        token is invalid: Illegal base64 character 20","path":"/internal-global-api/v1/sims/8988228066602306711"}'
+        token is invalid: Illegal base64 character 20","path":"/internal-global-api/v1/sims/8988000000000000002"}'
   recorded_at: Sun, 14 Nov 2021 19:12:43 GMT
 recorded_with: VCR 6.0.0

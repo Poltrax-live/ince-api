@@ -30,4 +30,9 @@ RSpec.describe InceApi::CreateAccessToken do
       expect(response['token_type']).to eq 'bearer'
     end
   end
+
+  it 'keeps the Authorization header on one line for long credentials' do
+    request = described_class.new(username: 'u' * 40, password: 'p' * 40).request
+    expect(request['Authorization']).to eq "Basic #{['u' * 40 + ':' + 'p' * 40].pack('m0')}"
+  end
 end
